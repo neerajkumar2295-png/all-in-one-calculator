@@ -92,7 +92,9 @@
   </div>
 
   <script>
-    function generateDashboardPNG() {)const NEW_LOGO_URL = './file_00000000421891fa955960cb3c673fe4.png';
+  const NEW_LOGO_URL = './file_00000000421891fa955960cb3c673fe4.png';
+    
+    
 
 document.getElementById('headerLogoImg').src = NEW_LOGO_URL;
 document.getElementById('drawerLogoImg').src = NEW_LOGO_URL;
@@ -103,12 +105,7 @@ document.getElementById('downloadIconBtn')?.addEventListener('click', () => {
   const a = document.createElement('a');
   a.href = NEW_LOGO_URL;
   a.download = 'icon.png';
-  a.click();
-});
-.addEventListener('click', () => {
-      const a = document.createElement('a');
-      a.href = logoDataUrl;
-      a.download = 'icon.png';
+  
       a.click();
     });
 
