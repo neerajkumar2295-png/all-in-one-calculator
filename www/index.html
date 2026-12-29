@@ -92,43 +92,20 @@
   </div>
 
   <script>
-    function generateDashboardPNG() {
-      const c = document.createElement('canvas');
-      c.width = 512; c.height = 512;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, 512, 512);
-      ctx.fillStyle = '#1e293b';
-      ctx.beginPath(); ctx.roundRect(36, 36, 440, 440, 68); ctx.fill();
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath(); ctx.roundRect(72, 74, 368, 118, 28); ctx.fill();
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = 'bold 54px sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText('= 120', 414, 152);
-      const labels = ['AC', '%', '÷', '×', '7', '8', '9', '-', '4', '5', '6', '+', '1', '2', '3', '='];
-      let idx = 0;
-      for (let r = 0; r < 4; r++) {
-        for (let col = 0; col < 4; col++) {
-          const x = 72 + col * 96, y = 222 + r * 58;
-          ctx.fillStyle = idx === 15 ? '#0ea5e9' : (col === 3 || r === 0 ? '#334155' : '#273449');
-          ctx.beginPath(); ctx.roundRect(x, y, 80, 46, 12); ctx.fill();
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = 'bold 24px sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(labels[idx++], x + 40, y + 32);
-        }
-      }
-      return c.toDataURL('image/png');
-    }
+    function generateDashboardPNG() {)const NEW_LOGO_URL = './file_00000000421891fa955960cb3c673fe4.png';
 
-    const logoDataUrl = generateDashboardPNG();
-    document.getElementById('headerLogoImg').src = logoDataUrl;
-    document.getElementById('drawerLogoImg').src = logoDataUrl;
-    document.getElementById('faviconLink').href = logoDataUrl;
-    document.getElementById('appleIconLink').href = logoDataUrl;
+document.getElementById('headerLogoImg').src = NEW_LOGO_URL;
+document.getElementById('drawerLogoImg').src = NEW_LOGO_URL;
+document.getElementById('faviconLink').href = NEW_LOGO_URL;
+document.getElementById('appleIconLink').href = NEW_LOGO_URL;
 
-    document.getElementById('downloadIconBtn').addEventListener('click', () => {
+document.getElementById('downloadIconBtn')?.addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = NEW_LOGO_URL;
+  a.download = 'icon.png';
+  a.click();
+});
+.addEventListener('click', () => {
       const a = document.createElement('a');
       a.href = logoDataUrl;
       a.download = 'icon.png';
