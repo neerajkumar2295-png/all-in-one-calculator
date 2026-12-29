@@ -1,0 +1,11 @@
+const NEW_LOGO_URL = './file_00000000421891fa955960cb3c673fe4.png';
+
+for (const [id, attr] of [
+  ['headerLogoImg', 'src'],
+  ['drawerLogoImg', 'src'],
+  ['faviconLink', 'href'],
+  ['appleIconLink', 'href'],
+]) {
+  const el = document.getElementById(id);
+  if (el) el[attr] = NEW_LOGO_URL;
+}
